@@ -31,7 +31,7 @@ Espere que isso leve um tempo relativamente longo (hora+), dependendo do tamanho
 ### Partição
 Crie uma partição BIOS de 10M, uma partição EFI de 500M e uma partição Linux com o espaço restante:
 ```
-sgdisk -o -n 1:0:+10M -t 1:EF02 -n 2:0:+500M -t 2:EF00 -n 3:0:0 -t 3:8300 / dev/sdX
+sgdisk -o -n 1:0:+10M -t 1:EF02 -n 2:0:+500M -t 2:EF00 -n 3:0:0 -t 3:8300 /dev/sdX
 ```
 
 ### Formatar
