@@ -1,5 +1,9 @@
 Créditos: [Arch USB](https://mags.zone/help/arch-usb.html)
 
+Testado em 01/05/2023
+
+***
+
 Está página explica como instalar o Arch Linux em uma unidade flash USB. O resultado final é uma instalação persistente idêntica à de um disco rígido normal, juntamente com várias otimizações de desempenho destinadas a executar o Linux em mídia flash removível. É compatível com os modos de inicialização BIOS e UEFI.
 
 Os únicos pacotes explicitamente instalados além de linux , linux-firmware e base são: efibootmgr , grub , iwd , polkit , sudo e vim
