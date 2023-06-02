@@ -1,6 +1,8 @@
-Créditos: [Arch USB](https://mags.zone/help/arch-usb.html)
+Este passo-a-passo é uma adaptação e complemento ao tutorial criado por Chris Magyar.
 
-Testado em 01/05/2023
+Créditos: [Arch Linux USB](https://mags.zone/help/arch-usb.html)
+
+Testado em 02/06/2023
 
 ***
 
@@ -10,6 +12,10 @@ Os únicos pacotes explicitamente instalados além de linux , linux-firmware e b
 
 Serviços básicos todos gerenciados pelo systemd.
 
+### Configurar o teclado
+```
+loadkeys br-abtn2
+```
 ### Instalar sistema básico
 
 Determine o nome do dispositivo USB de destino:
@@ -17,22 +23,26 @@ Determine o nome do dispositivo USB de destino:
 ```
 lsblk
 ```
-No restante deste guia, o nome do dispositivo será referido como /dev/sdX .
+Se preferir utilize o comando ```fdisk -l``` para visualizar os discos com mais detalhes.
 
-### Limpe (opcional)
+No restante deste guia, o nome do dispositivo será referido como /dev/sdX, sendo necessário trocar X pela letra do seu dispositivo USB. No meu caso, o pendrive aparece como **/dev/sda**.
+
+### Limpar o dispositivo (opcional)
+
+Obs.: É bem opcional mesmo, porque demora bastante! Meu pendrive de 16Gb levou mais de 3 horas.
+
 Use dd para escrever o USB com todos os zeros, apagando permanentemente todos os dados:
 
 ```
 dd if=/dev/zero of= /dev/sdX status=progress && sync
 ```
 
-Espere que isso leve um tempo relativamente longo (hora+), dependendo do tamanho do USB.
-
 ### Partição
 Crie uma partição BIOS de 10M, uma partição EFI de 500M e uma partição Linux com o espaço restante:
 ```
 sgdisk -o -n 1:0:+10M -t 1:EF02 -n 2:0:+500M -t 2:EF00 -n 3:0:0 -t 3:8300 /dev/sdX
 ```
+Use ```fdisk /dev/sdX -l``` para visualizar as partições criadas
 
 ### Formatar
 Não formate o bloco /dev/sdX1 . Esta é a partição BIOS/MBR.
@@ -68,7 +78,7 @@ mount /dev/sdX2 /mnt/usb/boot
 Baixe e instale os pacotes básicos do Arch Linux:
 
 ```
-pacstrap /mnt/usb linux linux-firmware base vim 
+pacstrap /mnt/usb linux linux-firmware base vim nano
 ```
 
 ### fstab
@@ -91,7 +101,7 @@ Saia do ambiente chroot quando terminar digitando exit .
 Use a conclusão de tabulação para descobrir as entradas apropriadas para região e cidade :
 
 ```
-ln -sf /usr/share/zoneinfo/ region / city /etc/localtime
+ln -sf /usr/share/zoneinfo/America/Sao_Paulo /etc/localtime
 ```
 
 Gerar /etc/adjtime :
@@ -100,10 +110,10 @@ Gerar /etc/adjtime :
 hwclock --systohc
 ```
 
-Edite /etc/locale.gen e remova o comentário do idioma desejado (para inglês dos EUA, remova o comentário en_US.UTF-8 UTF-8 ):
+Edite /etc/locale.gen e remova o comentário do idioma desejado (para Português do Brasil, remova o comentário pt_BR.UTF-8 UTF-8 ):
 
 ```
-vim /etc/locale.gen
+nano /etc/locale.gen
 ```
 
 Gere as informações de localidade:
@@ -112,18 +122,19 @@ Gere as informações de localidade:
 locale-gen
 ```
 
-Defina a variável LANG em /etc/locale.conf (para inglês dos EUA, localeline é en_US.UTF-8 ):
+Defina a variável LANG em /etc/locale.conf:
 
 ```
-echo LANG= localeline > /etc/locale.conf
+echo LANG=pt_BR.UTF-8 > /etc/locale.conf
 ```
 
 ### Hostname
 Crie um arquivo /etc/hostname contendo o nome do host desejado em uma única linha:
 
 ```
-echo hostname > /etc/hostname
+echo archlinux > /etc/hostname
 ```
+Substitua archlinux pelo nome que quer usar para o PC.
 
 Edite /etc/hosts para conter apenas o seguinte conteúdo:
 
@@ -133,7 +144,7 @@ vim /etc/hosts
 ```
 127.0.0.1  localhost
 ::1        localhost
-127.0.1.1  hostname.localdomain  hostname
+127.0.1.1  archlinux.localdomain  archlinux
 ```
 
 ### Pasword
@@ -167,7 +178,7 @@ grub-mkconfig -o /boot/grub/grub.cfg
 Crie um arquivo de configuração networkd com o seguinte conteúdo para estabelecer conexões com fio automaticamente:
 
 ```
-vim /etc/systemd/network/10-ethernet.network
+nano /etc/systemd/network/10-ethernet.network
 ```
 ```
 [Match]
@@ -237,7 +248,7 @@ systemctl enable systemd-timesyncd.service
 ```
 
 ### Usuário
-Crie uma nova conta de usuário e defina sua senha:
+Crie uma nova conta de usuário e defina sua senha, substitua "user" por um nome de usuário de sua escolha.
 
 ```
 useradd -m user
@@ -250,6 +261,7 @@ Certifique-se de que o grupo wheel exista e adicione o usuário a ele:
 groupadd wheel
 usermod -aG wheel user
 ```
+Substitua "user" pelo nome de usuário que escolheu.
 
 ### sudo
 Instale sudo:
@@ -261,7 +273,7 @@ pacman -S sudo
 Ative o sudo para o grupo sudo criando uma regra em /etc/sudoers.d/ :
 
 ```
-EDITOR=vim visudo /etc/sudoers.d/10-sudo
+EDITOR=nano visudo /etc/sudoers.d/10-sudo
 ```
 ```
 %sudo ALL=(ALL) ALL
@@ -273,6 +285,8 @@ Verifique se o grupo sudo existe e adicione o usuário a ele:
 groupadd sudo
 usermod -aG sudo user
 ```
+Substitua "user" pelo nome de usuário que escolheu.
+
 
 Instale o polkit para permitir que vários comandos ( reboot e shutdown , entre outros) sejam executados por usuários não root:
 
@@ -284,7 +298,7 @@ pacman -S polkit
 Diminua o excesso de gravações no USB garantindo que seus sistemas de arquivos sejam montados com a opção noatime . Abra /etc/fstab em um editor e altere cada opção relatime ou atime para noatime :
 
 ```
-vim /etc/fstab
+nano /etc/fstab
 ```
 ```
 # /dev/sdX3
@@ -299,7 +313,7 @@ Evite que o serviço de diário systemd grave no USB, configurando-o para usar R
 
 ```
 mkdir -p /etc/systemd/journald.conf.d
-vim /etc/systemd/journald.conf.d/10-volatile.conf
+nano /etc/systemd/journald.conf.d/10-volatile.conf
 ```
 ```
 [Journal]
@@ -312,18 +326,18 @@ RuntimeMaxUse=32M
 Certifique-se de que os módulos necessários estejam sempre incluídos na imagem initcpio. Remova a detecção automática de HOOKS em /etc/mkinitcpio.conf :
 
 ```
-vim /etc/mkinitcpio.conf
+nano /etc/mkinitcpio.conf
 ```
 ```
 ...
-HOOKS=(base udev modconf block filesystems keyboard fsck)
+HOOKS=(base udev modconf kms keyboard keymap consolefont block filesystems fsck)
 ...
 ```
 
-Desative a geração de imagem de fallback (é idêntica à imagem padrão sem o gancho de detecção automática ). Remova o fallback de PRESETS em /etc/mkinitcpio.d/linux.preset :
+Desative a geração de imagem de fallback (é idêntica à imagem padrão sem o gancho de detecção automática ). Remova o fallback de PRESETS em /etc/mkinitcpio.d/linux.preset:
 
 ```
-vim /etc/mkinitcpio.d/linux.preset
+nano /etc/mkinitcpio.d/linux.preset
 ```
 ```
 ...
