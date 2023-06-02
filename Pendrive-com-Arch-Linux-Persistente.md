@@ -417,8 +417,9 @@ Assegure-se de que as principais interfaces ethernet e wi-fi sejam sempre denomi
 ln -s /dev/null /etc/udev/rules.d/80-net-setup-link.rules
 ```
 
-FIM!
-
+### FIM!
+Reinicie um computador dando boot pelo pendrive e a tela de login em modo texto irá aparecer.
+Para instalar um ambiente grafico siga orientações da página do Arch Linux ou utilize minhas configurações abaixo para um ambiente básico e leve utilizando o lxde.
 
 ***
 
