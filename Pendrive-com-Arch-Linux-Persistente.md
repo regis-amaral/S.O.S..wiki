@@ -416,3 +416,37 @@ Assegure-se de que as principais interfaces ethernet e wi-fi sejam sempre denomi
 ```
 ln -s /dev/null /etc/udev/rules.d/80-net-setup-link.rules
 ```
+
+FIM!
+
+
+***
+
+
+## Minhas configurações adicionais
+
+### Ambiente desktop e aplicativos úteis
+
+```
+pacman -S xorg networkmanager lxde lxdm nm-connection-editor network-manager-applet iwd
+pacman -S xfce4-power-manager htop base-devel git wget pciutils usbutils unzip zip pulseaudio pavucontrol dmidecode 
+systemctl enable NetworkManager
+systemctl enable lxdm
+```
+
+### Instalar o chrome
+
+```
+git clone https://aur.archlinux.org/google-chrome.git
+cd google-chrome
+makepkg -si
+echo KEYMAP=br-abnt2 > /etc/vconsole.conf
+localectl set-keymap --no-convert br-abnt2
+```
+
+### Login Automático
+
+No arquivo /etc/lxdm/lxdm.conf descomentar a linha e adicionar o nome do usuário criado
+```
+autologin=regis
+```
