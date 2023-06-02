@@ -451,3 +451,5 @@ No arquivo /etc/lxdm/lxdm.conf descomentar a linha e adicionar o nome do usuári
 ```
 autologin=regis
 ```
+
+![Resultado após algumas personalizações](https://github.com/regis-amaral/S.O.S./blob/d8d3fb846393199391ef62f33b9fc7a567ca93f8/readme/Screenshot_archlinux_2023-06-02_15%3A29%3A48.png)
