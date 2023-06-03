@@ -107,7 +107,7 @@ passwd
 ### GRUB
 ```
 pacman -S grub
-grub-install /dev/sdX1
+grub-install /dev/sdX
 grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
