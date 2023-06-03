@@ -445,6 +445,13 @@ echo KEYMAP=br-abnt2 > /etc/vconsole.conf
 localectl set-keymap --no-convert br-abnt2
 ```
 
+### Layout br-abnt2
+
+```
+sudo nano /etc/profile.d/setxkbmap.sh
+```
+Adicionar o conteúdo ```setxkbmap -layout br -variant abnt2```
+
 ### Login Automático
 
 No arquivo /etc/lxdm/lxdm.conf descomentar a linha e adicionar o nome do usuário criado
