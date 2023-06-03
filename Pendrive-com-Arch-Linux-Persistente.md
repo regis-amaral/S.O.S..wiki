@@ -423,42 +423,10 @@ Para instalar um ambiente grafico siga orientações da página do Arch Linux ou
 
 ***
 
+### Ambiente Gráfico LXDE
 
-## Minhas configurações adicionais
+Instale seguindo este passo-a-passo: [Arch Linux Install LXDE Desktop](https://github.com/regis-amaral/S.O.S./wiki/Arch-Linux---Install-LXDE-Desktop)
 
-### Ambiente desktop e aplicativos úteis
-
-```
-pacman -S xorg networkmanager lxde lxdm nm-connection-editor network-manager-applet iwd
-pacman -S xfce4-power-manager htop base-devel git wget pciutils usbutils unzip zip pulseaudio pavucontrol dmidecode 
-systemctl enable NetworkManager
-systemctl enable lxdm
-```
-
-### Instalar o chrome
-
-```
-git clone https://aur.archlinux.org/google-chrome.git
-cd google-chrome
-makepkg -si
-echo KEYMAP=br-abnt2 > /etc/vconsole.conf
-localectl set-keymap --no-convert br-abnt2
-```
-
-### Layout br-abnt2
-
-```
-sudo nano /etc/profile.d/setxkbmap.sh
-```
-Adicionar o conteúdo ```setxkbmap -layout br -variant abnt2```
-
-### Login Automático
-
-No arquivo /etc/lxdm/lxdm.conf descomentar a linha e adicionar o nome do usuário criado
-```
-autologin=regis
-```
-
-### Resultado após algumas personalizações
+### Resultado após instalação do ambiente grágfico e algumas personalizações
 
 ![Resultado após algumas personalizações](https://github.com/regis-amaral/S.O.S./blob/d8d3fb846393199391ef62f33b9fc7a567ca93f8/readme/Screenshot_archlinux_2023-06-02_15%3A29%3A48.png)
