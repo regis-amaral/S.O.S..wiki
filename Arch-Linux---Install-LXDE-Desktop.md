@@ -1,9 +1,9 @@
 ### Aplicações Desktop Básicas
 ```
-pacman -S xorg networkmanager lxde lxdm nm-connection-editor network-manager-applet iwd
-pacman -S xfce4-power-manager htop base-devel git wget pciutils usbutils 
-systemctl enable NetworkManager
-systemctl enable lxdm
+sudo pacman -S xorg networkmanager lxde lxdm nm-connection-editor network-manager-applet iwd
+sudo pacman -S xfce4-power-manager htop base-devel git wget pciutils usbutils 
+sudo systemctl enable NetworkManager
+sudo systemctl enable lxdm
 ```
 
 ### Instalar o Chrome
@@ -11,6 +11,8 @@ systemctl enable lxdm
 git clone https://aur.archlinux.org/google-chrome.git
 cd google-chrome
 makepkg -si
+cd ..
+rm -R google-chrome
 ```
 
 ### Login Automático (opcional)
@@ -27,3 +29,7 @@ sudo pacman -S pulseaudio pavucontrol dmidecode
 ```
 reboot
 ```
+
+### Resultado após a instalação do ambiente gráfico
+
+![Resultado após instalação do ambiente gráfico](readme/Screenshot_ArchLinuxDesktop_2023-06-03_17:00:27.png)
