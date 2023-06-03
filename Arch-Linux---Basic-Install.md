@@ -197,3 +197,7 @@ exit
 umount /mnt
 shutdown now
 ```
+
+### Resultado após instalação básica (+ neofetch)
+
+[Resultado após instalação básica](https://github.com/regis-amaral/S.O.S./blob/efb7128ced461300c447f19c2ed651771496e4d9/readme/Screenshot_ArchLinuxBasic_2023-06-03_17%3A21%3A11.png)
