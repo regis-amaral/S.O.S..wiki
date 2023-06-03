@@ -95,6 +95,72 @@ nano /etc/hosts
 ::1        localhost
 127.0.1.1  arch.localdomain  arch
 ```
+### Rede
+Crie um arquivo de configuração networkd com o seguinte conteúdo para estabelecer conexões com fio automaticamente:
+
+```
+nano /etc/systemd/network/10-ethernet.network
+```
+```
+[Match]
+Name=en*
+Name=eth*
+
+[Network]
+DHCP=yes
+IPv6PrivacyExtensions=yes
+
+[DHCPv4]
+RouteMetric=10
+
+[IPv6AcceptRA]
+RouteMetric=10
+```
+
+### Habilitar rede:
+
+```
+systemctl enable systemd-networkd.service
+```
+
+### Instale e ative o iwd para permitir o controle do usuário sobre as interfaces sem fio:
+
+```
+pacman -S iwd
+systemctl enable iwd.service
+```
+
+### Crie um arquivo de configuração networkd com o seguinte conteúdo para conexões sem fio:
+
+```
+vim /etc/systemd/network/20-wifi.network
+```
+```
+[Match]
+Name=wl*
+
+[Network]
+DHCP=yes
+IPv6PrivacyExtensions=yes
+
+[DHCPv4]
+RouteMetric=20
+
+[IPv6AcceptRA]
+RouteMetric=20
+```
+
+### Ativar resolved.service:
+
+```
+systemctl enable systemd-resolved.service
+```
+
+### Habilitar timesyncd:
+
+```
+systemctl enable systemd-timesyncd.service
+```
 
 ### Initramfs
 ```
