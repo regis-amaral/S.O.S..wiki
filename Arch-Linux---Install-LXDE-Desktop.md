@@ -11,7 +11,10 @@ sudo systemctl enable lxdm
 ```
 sudo nano /etc/profile.d/setxkbmap.sh
 ```
-Adicionar o conteúdo ```setxkbmap -layout br -variant abnt2```
+Adicionar o conteúdo: 
+```
+setxkbmap -layout br -variant abnt2
+```
 
 
 ### Instalar o Chrome
@@ -40,4 +43,4 @@ reboot
 
 ### Resultado após a instalação do ambiente gráfico
 
-![Resultado após instalação do ambiente gráfico](https://github.com/regis-amaral/S.O.S./blob/05c4f22dcb0cc312078370fd2274d84b666ff377/readme/Screenshot_ArchLinuxDesktop_2023-06-03_17%3A00%3A27.png)
+![Resultado após instalação do ambiente gráfico](https://github.com/regis-amaral/S.O.S./blob/293f204940da128954d134e9597b0caae019bf40/readme/Screenshot_ArchLinuxDesktop_2023-06-03_17%3A28%3A18.png)
