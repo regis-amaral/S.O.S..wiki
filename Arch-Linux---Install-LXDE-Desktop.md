@@ -32,4 +32,4 @@ reboot
 
 ### Resultado após a instalação do ambiente gráfico
 
-![Resultado após instalação do ambiente gráfico](readme/Screenshot_ArchLinuxDesktop_2023-06-03_17:00:27.png)
+![Resultado após instalação do ambiente gráfico](https://github.com/regis-amaral/S.O.S./blob/05c4f22dcb0cc312078370fd2274d84b666ff377/readme/Screenshot_ArchLinuxDesktop_2023-06-03_17%3A00%3A27.png)
