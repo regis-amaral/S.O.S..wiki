@@ -3,8 +3,7 @@
 loadkeys br-abtn2
 ```
 
-### Conectar a um Wifi Oculto
-
+### Conectar a um Wifi Oculto (notebook somente)
 ```
 iwctl
 station wlan0 connect-hidden NomeDaRede
