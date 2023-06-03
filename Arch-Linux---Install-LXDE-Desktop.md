@@ -1,10 +1,18 @@
 ### Aplicações Desktop Básicas
 ```
-sudo pacman -S xorg networkmanager lxde lxdm nm-connection-editor network-manager-applet iwd
+sudo pacman -S xorg xorg-setxkbmap networkmanager lxde lxdm lxinput nm-connection-editor network-manager-applet iwd
 sudo pacman -S xfce4-power-manager htop base-devel git wget pciutils usbutils 
 sudo systemctl enable NetworkManager
 sudo systemctl enable lxdm
 ```
+
+### Layout br-abnt2
+
+```
+sudo nano /etc/profile.d/setxkbmap.sh
+```
+Adicionar o conteúdo ```setxkbmap -layout br -variant abnt2```
+
 
 ### Instalar o Chrome
 ```
