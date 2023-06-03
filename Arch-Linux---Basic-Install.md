@@ -1,3 +1,5 @@
+Este é um passo-a-passo para a instalação mínima do Arch Linux, somente o sitema básico, sem ambiente gráfico ou outros programas adicionais.
+
 ### Configurar o teclado
 ```
 loadkeys br-abtn2
@@ -120,47 +122,9 @@ usermod -aG wheel,audio,video,storage regis
 ```
 Execute ```EDITOR=nano visudo``` e descomente a linha #%wheel ALL=(ALL:ALL) ALL
 
-### Desktop
-```
-pacman -S xorg networkmanager lxde lxdm nm-connection-editor network-manager-applet iwd
-pacman -S xfce4-power-manager htop base-devel git wget pciutils usbutils 
-systemctl enable NetworkManager
-systemctl enable lxdm
-```
-
 ### Finalizar
 ```
 exit
 umount /mnt
 shutdown now
-```
-
-### Ajustes iniciais
-
-```
-timedatectl list-timezones
-timedatectl set-timezone America/Sao_Paulo
-sudo loadkeys br-abnt2
-```
-
-### Instalar o chrome
-```
-git clone https://aur.archlinux.org/google-chrome.git
-cd google-chrome
-makepkg -si
-echo KEYMAP=br-abnt2 > /etc/vconsole.conf
-localectl set-keymap --no-convert br-abnt2
-```
-
-### Ajustar o layout de teclado
-```
-echo "setxkbmap -model abnt2 -layout br" > ~/.xinitrc
-```
-
-### Login Automático
-No arquivo /etc/lxdm/lxdm.conf descomentar e edite a linha do autologin para ```autologin=regis```
-
-### Audio
-```
-sudo pacman -S pulseaudio pavucontrol dmidecode 
 ```
