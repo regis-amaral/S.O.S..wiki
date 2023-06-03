@@ -232,7 +232,7 @@ RouteMetric=20
 ### Ativar resolved.service:
 
 ```
-systemctl habilita systemd-resolved.service
+systemctl enable systemd-resolved.service
 ```
 
 NOTA: este comando deve ser executado fora do ambiente chroot. Crie um link para /run/systmed/resolve/stub-resolv.conf :
