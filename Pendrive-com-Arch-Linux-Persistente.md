@@ -427,6 +427,6 @@ Para instalar um ambiente grafico siga orientações da página do Arch Linux ou
 
 Instale seguindo este passo-a-passo: [Arch Linux Install LXDE Desktop](https://github.com/regis-amaral/S.O.S./wiki/Arch-Linux---Install-LXDE-Desktop)
 
-### Resultado após instalação do ambiente grágfico e algumas personalizações
+### Resultado após instalação do ambiente gráfico e algumas personalizações
 
 ![Resultado após algumas personalizações](https://github.com/regis-amaral/S.O.S./blob/d8d3fb846393199391ef62f33b9fc7a567ca93f8/readme/Screenshot_archlinux_2023-06-02_15%3A29%3A48.png)
