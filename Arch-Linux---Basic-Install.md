@@ -20,32 +20,34 @@ pacman -Syy
 
 ### Atualizar o relógio do sistema
 ```
-timedatectl set-timezone "Europe/Amsterdam"
+timedatectl set-timezone "America/Sao_Paulo"
 timedatectl
 ```
 
-### Particionar o SSD
+### Particionar o Disco
+
+Descubra o disco a ser utilizado usando o comando ```fdisk -l``` e o utilize no lugar de /dev/sdX.
+Utilize o fdisk para criar as partiçẽos necessárias.
 
 ```
-fdisk -l
-fdisk /dev/nvme0n1
+fdisk /dev/sdX
 ```
 
-### Formatar o SSD
+### Formatar o Disco como uma partição do tipo BTRFS
 ```
-mkfs.btrfs -L sistema /dev/nvme0n1p1
+mkfs.btrfs -L sistema /dev/sdX1
 ```
 
-### Montar o SSD
+### Montar o Disco
 
 ```
-mount -o compress=zstd /dev/nvme0n1p1 /mnt/
+mount -o compress=zstd /dev/sdX2 /mnt/
 ```
 
 ### Install Essential Pack
 
 ```
-pacstrap -K /mnt base linux linux-firmware vim nano
+pacstrap -K /mnt linux linux-firmware base vim nano
 ```
 
 ### FSTAB
@@ -87,7 +89,9 @@ echo arch > /etc/hostname
 nano /etc/hosts
 ```
 ```
-127.0.0.1	localhost
+127.0.0.1  localhost
+::1        localhost
+127.0.1.1  arch.localdomain  arch
 ```
 
 ### Initramfs
@@ -103,7 +107,7 @@ passwd
 ### GRUB
 ```
 pacman -S grub
-grub-install /dev/nvme0n1
+grub-install /dev/sdX1
 grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
