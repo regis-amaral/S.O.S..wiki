@@ -79,6 +79,9 @@ Em seguida execute os comandos:
 locale-gen
 echo LANG=pt_BR.UTF-8 > /etc/locale.conf
 export LANG=pt_BR.UTF-8
+echo KEYMAP=br-abnt2 > /etc/vconsole.conf
+localectl set-keymap --no-convert br-abnt2
+
 ```
 
 ### Configurar o nome da máquina
