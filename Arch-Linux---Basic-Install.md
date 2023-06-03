@@ -1,4 +1,4 @@
-Este é um passo-a-passo para a instalação mínima do Arch Linux, somente o sitema básico, sem ambiente gráfico ou outros programas adicionais.
+Este é um passo-a-passo para a instalação mínima do Arch Linux, somente o sistema básico e poucos aplicativos úteis serão instalados, não é instalado um ambiente gráfico ou programas adicionais.
 
 ### Configurar o teclado
 ```
